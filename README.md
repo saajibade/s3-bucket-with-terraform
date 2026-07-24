@@ -5,15 +5,16 @@
 
 ---
 
-
-
 ## 📂 Repository Structure
+
 ```text
 day03/
 ├── main.tf          # Core Terraform code for S3 provisioning
 ├── README.md        # Project documentation and troubleshooting guide
 └── .gitignore       # Excludes local state and sensitive provider files
+```
 
+---
 
 ## 🏗️ High-Level Architecture
 
@@ -24,7 +25,9 @@ day03/
 │  • main.tf (IaC Code)          │ ────► │  • tf init (Plugins)   │ ────► │  • Amazon S3 Bucket      │
 │  • AWS CLI Credentials         │       │  • tf plan / tf apply  │       │  • Environment Tags      │
 └────────────────────────────────┘       └────────────────────────┘       └──────────────────────────┘
+```
 
+---
 
 ## ⚙️ Core Terraform Workflow Explained
 
@@ -43,19 +46,20 @@ Understanding the standard Terraform lifecycle is critical for safely managing I
 ### Detailed Command Breakdown
 
 #### 1. Initialization (`tf init`)
+
 ```powershell
 tf init
+```
 
+---
 
-
-
-
-<## 🛠️ Implementation Details & Commands
+## 🛠️ Implementation Details & Commands
 
 <details>
 <summary><b>1. Local Environment & PowerShell Setup</b> (Click to expand)</summary>
 
 ### Script Execution & Profile Customization
+
 To streamline local development in Windows PowerShell, set the execution policy and register the native `tf` alias and auto-completer:
 
 ```powershell
@@ -68,7 +72,11 @@ Register-ArgumentCompleter -Native -CommandName terraform, tf -ScriptBlock {
     param($wordToComplete, $commandAst,$cursorPosition)
     [System.Management.Automation.CompletionCompleters]::CompleteArgument($commandAst,$cursorPosition)
 }
+```
 
+</details>
+
+---
 
 ## 🚨 Possible Issues & Troubleshooting
 
@@ -80,13 +88,13 @@ Register-ArgumentCompleter -Native -CommandName terraform, tf -ScriptBlock {
 * **Solution:** Relaxed the local user execution policy:
   ```powershell
   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+  ```
 
+</details>
 
+---
 
-
-
-
-  ## 💡 Key Takeaways
+## 💡 Key Takeaways
 
 | Concept | Key Lesson | Real-World Impact |
 | :--- | :--- | :--- |
@@ -97,6 +105,7 @@ Register-ArgumentCompleter -Native -CommandName terraform, tf -ScriptBlock {
 ---
 
 ### 🔑 Core Highlights
+
 * **Declarative IaC:** Terraform allows you to define the *desired state* of infrastructure without writing step-by-step imperational scripts.
 * **Developer Experience:** Customizing PowerShell with aliases (`tf`) and native argument completers significantly accelerates local deployment testing.
 * **Validation First:** Running syntax checks and execution plans ensures safety before executing write calls against cloud providers.
